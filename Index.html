@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สั่งกาแฟฮีลใจ... ถึงปิ๊ก จากโอห์ม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Mali', sans-serif;
+      background-color: #f6f1eb;
+      color: #3e2f26;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 64px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(62, 47, 38, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: #4e3b31;
+      color: #fff;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .brand-name { font-size: 16px; font-weight: 700; color: #3e2f26; }
+    .brand-sub { font-size: 11px; color: #8c7465; }
+    .status-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* Card Section */
+    .section {
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(62, 47, 38, 0.06);
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #4e3b31;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-step {
+      font-size: 11px;
+      color: #9e8676;
+      font-weight: 600;
+    }
+
+    /* Step 1: Drink Menu List */
+    .drink-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drink-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid #f0e6dc;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      width: 100%;
+      font-family: 'Mali', sans-serif;
+    }
+    .drink-item:hover { border-color: #d4b89c; }
+    .drink-item.selected {
+      border-color: #6b4c3b;
+      background: #f9f2eb;
+    }
+    .drink-emoji {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: #f5ece2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .drink-info { flex: 1; }
+    .drink-name { font-size: 14px; font-weight: 700; color: #3e2f26; }
+    .drink-desc { font-size: 11px; color: #8c7465; margin-top: 2px; }
+    .drink-price { font-size: 13px; font-weight: 700; color: #2e7d32; }
+
+    /* Step 2: Sweetness Pills */
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1.5px solid #eadfd4;
+      background: #fff;
+      font-family: 'Mali', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5c483c;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-btn.selected {
+      background: #4e3b31;
+      color: #fff;
+      border-color: #4e3b31;
+    }
+
+    /* Step 3: Toppings Checkboxes */
+    .topping-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topping-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf5ef;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4e3b31;
+    }
+    .topping-item input {
+      accent-color: #4e3b31;
+      width: 16px; height: 16px;
+      cursor: pointer;
+    }
+
+    /* Order Button */
+    .order-btn {
+      width: 100%;
+      background: #4e3b31;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 18px;
+      font-family: 'Mali', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(78, 59, 49, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .order-btn:hover { background: #3e2f26; transform: translateY(-1px); }
+    .order-btn:active { transform: scale(0.98); }
+
+    /* Receipt Modal / Card */
+    .receipt {
+      display: none;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(62, 47, 38, 0.12);
+      border-top: 6px solid #4e3b31;
+      position: relative;
+      animation: popIn 0.4s ease;
+    }
+    .receipt.show { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .receipt-header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #d8c7b8;
+    }
+    .receipt-title { font-size: 16px; font-weight: 700; color: #3e2f26; }
+    .receipt-no { font-size: 11px; color: #8c7465; margin-top: 2px; }
+    .receipt-body {
+      padding: 14px 0;
+      border-bottom: 1.5px dashed #d8c7b8;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #4e3b31;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .receipt-photo {
+      width: 100%;
+      border-radius: 14px;
+      margin: 14px 0 12px;
+      display: block;
+    }
+    .receipt-msg {
+      background: #faf5ef;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #5c483c;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    /* Customer Photo Card */
+    .photo-mini {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Floating hearts */
+    .float-item {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 2.8s ease-in forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-85vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">☕</div>
+        <div>
+          <div class="brand-name">Ohm's Cozy Café</div>
+          <div class="brand-sub">ร้านนี้เปิดสำหรับปิ๊กคนเดียว</div>
+        </div>
+      </div>
+      <div class="status-pill">● เปิดอยู่</div>
+    </div>
+
+    <!-- Photo Banner -->
+    <div class="section" style="padding: 12px;">
+      <img class="photo-mini" src="https://i.ibb.co/vvDBDkpN/714822491-18375427441162905-8646632247339021221-n.jpg" alt="ปิ๊ก" style="margin-bottom: 0;" />
+    </div>
+
+    <!-- Step 1: Select Drink -->
+    <div class="section">
+      <div class="sec-title">
+        <span>เลือกเครื่องดื่มฮีลใจ</span>
+        <span class="sec-step">ขั้นตอน 1/3</span>
+      </div>
+      <div class="drink-list">
+        <button class="drink-item selected" onclick="selectDrink('มัทฉะลาเต้เย็น', '🍵', this)">
+          <div class="drink-emoji">🍵</div>
+          <div class="drink-info">
+            <div class="drink-name">มัทฉะลาเต้เย็น</div>
+            <div class="drink-desc">นุ่มนวล สบายใจ ดื่มง่ายไม่หนักหัว</div>
+          </div>
+          <div class="drink-price">ฟรี</div>
+        </button>
+
+        <button class="drink-item" onclick="selectDrink('โกโก้ร้อนๆ', '☕', this)">
+          <div class="drink-emoji">☕</div>
+          <div class="drink-info">
+            <div class="drink-name">โกโก้ร้อนๆ</div>
+            <div class="drink-desc">อุ่นท้อง คลายเครียด เตรียมเข้านอน</div>
+          </div>
+          <div class="drink-price">ฟรี</div>
+        </button>
+
+        <button class="drink-item" onclick="selectDrink('ชามะนาวเย็น', '🍋', this)">
+          <div class="drink-emoji">🍋</div>
+          <div class="drink-info">
+            <div class="drink-name">ชามะนาวเย็น</div>
+            <div class="drink-desc">สดชื่น ล้างความเหนื่อยล้าทั้งวัน</div>
+          </div>
+          <div class="drink-price">ฟรี</div>
+        </button>
+
+        <button class="drink-item" onclick="selectDrink('กอดอุ่นๆ 1 แก้ว', '🤍', this)">
+          <div class="drink-emoji">🤍</div>
+          <div class="drink-info">
+            <div class="drink-name">กอดอุ่นๆ 1 แก้ว</div>
+            <div class="drink-desc">เมนูพิเศษ เติมกำลังใจให้เต็ม 100%</div>
+          </div>
+          <div class="drink-price">ฟรี</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Sweetness -->
+    <div class="section">
+      <div class="sec-title">
+        <span>เลือกระดับความหวาน</span>
+        <span class="sec-step">ขั้นตอน 2/3</span>
+      </div>
+      <div class="pill-row">
+        <button class="pill-btn" onclick="selectSweet('หวานน้อย 0%', this)">0% พอดีใจ</button>
+        <button class="pill-btn selected" onclick="selectSweet('หวานกำลังดี 50%', this)">50% อบอุ่น</button>
+        <button class="pill-btn" onclick="selectSweet('หวานเติมพลัง 100%', this)">100% เต็มที่</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Toppings -->
+    <div class="section">
+      <div class="sec-title">
+        <span>เพิ่มท็อปปิ้งฟรี</span>
+        <span class="sec-step">ขั้นตอน 3/3</span>
+      </div>
+      <div class="topping-row">
+        <label class="topping-item">
+          <span>✨ เพิ่มกำลังใจพิเศษ</span>
+          <input type="checkbox" value="กำลังใจพิเศษ" checked />
+        </label>
+        <label class="topping-item">
+          <span>🌙 ทิ้งความเหนื่อยไว้ที่ร้าน</span>
+          <input type="checkbox" value="ทิ้งความเหนื่อยไว้ที่ร้าน" checked />
+        </label>
+        <label class="topping-item">
+          <span>🤍 โอบกอดก่อนนอน</span>
+          <input type="checkbox" value="โอบกอดก่อนนอน" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Order Button -->
+    <button class="order-btn" onclick="placeOrder()">🛒 ยืนยันออเดอร์ (รับกำลังใจฟรี)</button>
+
+    <!-- Receipt Output -->
+    <div class="receipt" id="receipt">
+      <div class="receipt-header">
+        <div class="receipt-title">🧾 ใบเสร็จออเดอร์สำหรับปิ๊ก</div>
+        <div class="receipt-no" id="receiptNo">ออเดอร์ #001 • เสิร์ฟโดยโอห์ม</div>
+      </div>
+      <div class="receipt-body" id="receiptBody"></div>
+      <img class="receipt-photo" src="https://i.ibb.co/CKKCV8SH/35092.jpg" alt="รูปจากโอห์ม" />
+      <div class="receipt-msg">
+        ออเดอร์พร้อมเสิร์ฟแล้วครับคนเก่ง<br>
+        วันนี้ปิ๊กเก่งมากๆ เลยนะที่ผ่านมันมาได้<br>
+        วางเรื่องงานลงก่อน ไปอาบน้ำอุ่นๆ ห่มผ้านอนพักนะ<br>
+        ไม่ต้องรีบตอบอะไรเลย โอห์มเป็นห่วงเสมอครับ 🤍🌙
+      </div>
+    </div>
+
+    <!-- Spotify Embed -->
+    <div class="section" style="padding: 14px;">
+      <div style="font-size:13px; font-weight:700; color:#4e3b31; margin-bottom:10px; text-align:center;">
+        ♫ เพลงเปิดคลอในร้านวันนี้
+      </div>
+      <iframe
+        style="border-radius:14px"
+        src="https://open.spotify.com/embed/track/6uS1yKSfktHNN7o4AradRV?utm_source=generator"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    let chosenDrink = 'มัทฉะลาเต้เย็น';
+    let chosenEmoji = '🍵';
+    let chosenSweet = 'หวานกำลังดี 50%';
+
+    function selectDrink(name, emoji, el) {
+      chosenDrink = name;
+      chosenEmoji = emoji;
+      document.querySelectorAll('.drink-item').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function selectSweet(level, el) {
+      chosenSweet = level;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function placeOrder() {
+      const toppings = Array.from(document.querySelectorAll('.topping-item input:checked'))
+        .map(i => i.value);
+      const toppingText = toppings.length > 0 ? toppings.join(', ') : 'ไม่เพิ่มท็อปปิ้ง';
+
+      const receiptBody = document.getElementById('receiptBody');
+      receiptBody.innerHTML = `
+        <div class="receipt-row"><span><strong>เมนู:</strong></span><span>${chosenEmoji} ${chosenDrink}</span></div>
+        <div class="receipt-row"><span><strong>ความหวาน:</strong></span><span>${chosenSweet}</span></div>
+        <div class="receipt-row"><span><strong>เพิ่มพิเศษ:</strong></span><span>${toppingText}</span></div>
+        <div class="receipt-row" style="margin-top:6px; color:#2e7d32; font-weight:700;">
+          <span>ยอดชำระทั้งหมด</span><span>0 บาท (จ่ายด้วยรอยยิ้ม)</span>
+        </div>
+      `;
+
+      const receipt = document.getElementById('receipt');
+      receipt.classList.add('show');
+      receipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      spawnFloat('☕', 4);
+      spawnFloat('🤍', 4);
+      spawnFloat('✨', 4);
+    }
+
+    function spawnFloat(emoji, count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'float-item';
+        el.textContent = emoji;
+        el.style.left = Math.random() * 88 + 6 + 'vw';
+        el.style.animationDuration = 2 + Math.random() * 1.8 + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3800);
+      }
+    }
+  </script>
+</body>
+</html>
