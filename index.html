@@ -297,73 +297,6 @@
       cursor: pointer;
     }
 
-    /* Floating Spotify Widget (Right Side) */
-    .floating-music {
-      position: fixed;
-      right: 16px;
-      bottom: 84px;
-      z-index: 80;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .music-toggle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      background: #4a3525;
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(58, 45, 37, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s;
-    }
-    .music-toggle:hover { transform: scale(1.06); }
-    .music-panel {
-      width: 290px;
-      background: #fff;
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 12px 30px rgba(58, 45, 37, 0.2);
-      border: 1.5px solid #eadfd5;
-      display: none;
-    }
-    .music-panel.open { display: block; }
-    .music-panel-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #4a3525;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .music-close {
-      background: none;
-      border: none;
-      color: #8b7365;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    /* Desktop: float open on the right side */
-    @media (min-width: 900px) {
-      .floating-music {
-        top: 50%;
-        bottom: auto;
-        transform: translateY(-50%);
-        right: 28px;
-      }
-      .music-panel { display: block; }
-      .music-toggle { display: none; }
-      .music-close { display: none; }
-    }
-
     /* Floating Emoji */
     .float-item {
       position: fixed;
@@ -392,6 +325,23 @@
     </div>
 
     <div class="content">
+      <!-- Spotify Music Player (Top & Ready to Play) -->
+      <div class="card" style="padding: 12px 14px;">
+        <div style="font-size: 12px; font-weight: 700; color: #4a3525; margin-bottom: 8px; text-align: center;">
+          ♫ กดเปิดเพลงฟังคลอระหว่างสั่งเครื่องดื่มนะ
+        </div>
+        <iframe
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/track/6uS1yKSfktHNN7o4AradRV?utm_source=generator"
+          width="100%"
+          height="80"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+
       <!-- 1. Drink Menu -->
       <div class="card">
         <div class="card-header">
@@ -445,7 +395,7 @@
         </div>
         <div class="opt-grid-2">
           <button class="opt-btn active" onclick="pickType('เย็นชื่นใจ', this)">🧊 เย็นชื่นใจ</button>
-          <button class="opt-btn" onclick="pickType('ร้อนอุ่นท้อง', this)">♨️ ร้อนอุ่นท้อง</button>
+          <button class="opt-btn" onclick="pickType('ร้อน', this)">♨️ ร้อน</button>
         </div>
       </div>
 
@@ -501,27 +451,6 @@
     </div>
   </div>
 
-  <!-- Floating Spotify Player (Right Side) -->
-  <div class="floating-music">
-    <div class="music-panel" id="musicPanel">
-      <div class="music-panel-title">
-        <span>♫ เพลงเปิดคลอในร้านวันนี้</span>
-        <button class="music-close" onclick="toggleMusic()">✕</button>
-      </div>
-      <iframe
-        style="border-radius:12px"
-        src="https://open.spotify.com/embed/track/6uS1yKSfktHNN7o4AradRV?utm_source=generator"
-        width="100%"
-        height="152"
-        frameborder="0"
-        allowfullscreen=""
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-    </div>
-    <button class="music-toggle" onclick="toggleMusic()" aria-label="เปิดปิดเพลง">🎵</button>
-  </div>
-
   <!-- Receipt Popup Modal -->
   <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
     <div class="receipt">
@@ -534,7 +463,7 @@
       <div class="r-msg">
         ออเดอร์พร้อมเสิร์ฟแล้วครับคนเก่ง<br>
         วันนี้ปิ๊กเก่งมากๆ เลยนะที่ผ่านมันมาได้<br>
-        วางเรื่องงานลงก่อน ไปอาบน้ำอุ่นๆ ห่มผ้านอนพักนะ<br>
+        วางเรื่องงานลงก่อน ไปอาบน้ำ ห่มผ้านอนพักนะ<br>
         ไม่ต้องรีบตอบอะไรเลย โอห์มเป็นห่วงเสมอครับ 🤍🌙
       </div>
       <button class="close-btn" onclick="closeModalDirect()">รับออเดอร์แล้ว • ขอบคุณนะ 🤍</button>
@@ -565,10 +494,6 @@
       sweet = val;
       el.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
-    }
-
-    function toggleMusic() {
-      document.getElementById('musicPanel').classList.toggle('open');
     }
 
     function confirmOrder() {
