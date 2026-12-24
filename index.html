@@ -82,11 +82,7 @@
     }
 
     /* Step 1: Drink Menu List */
-    .drink-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .drink-list { display: flex; flex-direction: column; gap: 10px; }
     .drink-item {
       display: flex;
       align-items: center;
@@ -120,11 +116,7 @@
     .drink-price { font-size: 13px; font-weight: 700; color: #2e7d32; }
 
     /* Step 2: Sweetness Pills */
-    .pill-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .pill-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .pill-btn {
       padding: 10px 6px;
       border-radius: 14px;
@@ -144,11 +136,7 @@
     }
 
     /* Step 3: Toppings Checkboxes */
-    .topping-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .topping-row { display: flex; flex-direction: column; gap: 8px; }
     .topping-item {
       display: flex;
       align-items: center;
@@ -185,7 +173,7 @@
     .order-btn:hover { background: #3e2f26; transform: translateY(-1px); }
     .order-btn:active { transform: scale(0.98); }
 
-    /* Receipt Modal / Card */
+    /* Receipt Card */
     .receipt {
       display: none;
       background: #fff;
@@ -193,7 +181,6 @@
       padding: 20px;
       box-shadow: 0 12px 30px rgba(62, 47, 38, 0.12);
       border-top: 6px solid #4e3b31;
-      position: relative;
       animation: popIn 0.4s ease;
     }
     .receipt.show { display: block; }
@@ -215,16 +202,8 @@
       line-height: 1.8;
       color: #4e3b31;
     }
-    .receipt-row {
-      display: flex;
-      justify-content: space-between;
-    }
-    .receipt-photo {
-      width: 100%;
-      border-radius: 14px;
-      margin: 14px 0 12px;
-      display: block;
-    }
+    .receipt-row { display: flex; justify-content: space-between; }
+    .receipt-photo { width: 100%; border-radius: 14px; margin: 14px 0 12px; display: block; }
     .receipt-msg {
       background: #faf5ef;
       padding: 14px;
@@ -235,13 +214,73 @@
       line-height: 1.75;
       text-align: center;
     }
+    .photo-mini { width: 100%; border-radius: 16px; display: block; }
 
-    /* Customer Photo Card */
-    .photo-mini {
-      width: 100%;
-      border-radius: 16px;
-      display: block;
-      margin-bottom: 10px;
+    /* Floating Spotify Widget (Right Side) */
+    .floating-music {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .music-toggle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #4e3b31;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(62, 47, 38, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .music-toggle:hover { transform: scale(1.06); }
+    .music-panel {
+      width: 300px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(62, 47, 38, 0.18);
+      border: 1.5px solid #eadfd4;
+      display: none;
+    }
+    .music-panel.open { display: block; }
+    .music-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4e3b31;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .music-close {
+      background: none;
+      border: none;
+      color: #8c7465;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Desktop: float open on the right side automatically */
+    @media (min-width: 900px) {
+      .floating-music {
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        right: 28px;
+      }
+      .music-panel { display: block; }
+      .music-toggle { display: none; }
+      .music-close { display: none; }
     }
 
     /* Floating hearts */
@@ -267,7 +306,7 @@
         <div class="brand-icon">☕</div>
         <div>
           <div class="brand-name">Ohm's Cozy Café</div>
-          <div class="brand-sub">ร้านนี้เปิดสำหรับปิ๊กคนเดียว</div>
+          <div class="brand-sub">ร้านนี้เปิดสำหรับปิ๊ก</div>
         </div>
       </div>
       <div class="status-pill">● เปิดอยู่</div>
@@ -275,7 +314,7 @@
 
     <!-- Photo Banner -->
     <div class="section" style="padding: 12px;">
-      <img class="photo-mini" src="https://i.ibb.co/vvDBDkpN/714822491-18375427441162905-8646632247339021221-n.jpg" alt="ปิ๊ก" style="margin-bottom: 0;" />
+      <img class="photo-mini" src="https://i.ibb.co/vvDBDkpN/714822491-18375427441162905-8646632247339021221-n.jpg" alt="ปิ๊ก" />
     </div>
 
     <!-- Step 1: Select Drink -->
@@ -298,7 +337,7 @@
           <div class="drink-emoji">☕</div>
           <div class="drink-info">
             <div class="drink-name">โกโก้ร้อนๆ</div>
-            <div class="drink-desc">อุ่นท้อง คลายเครียด เตรียมเข้านอน</div>
+            <div class="drink-desc">อุ่น คลายเครียด เตรียมเข้านอน</div>
           </div>
           <div class="drink-price">ฟรี</div>
         </button>
@@ -376,14 +415,17 @@
         ไม่ต้องรีบตอบอะไรเลย โอห์มเป็นห่วงเสมอครับ 🤍🌙
       </div>
     </div>
+  </div>
 
-    <!-- Spotify Embed -->
-    <div class="section" style="padding: 14px;">
-      <div style="font-size:13px; font-weight:700; color:#4e3b31; margin-bottom:10px; text-align:center;">
-        ♫ เพลงเปิดคลอในร้านวันนี้
+  <!-- Floating Spotify Player (Right Side) -->
+  <div class="floating-music">
+    <div class="music-panel" id="musicPanel">
+      <div class="music-panel-title">
+        <span>♫ เพลงเปิดคลอในร้านวันนี้</span>
+        <button class="music-close" onclick="toggleMusic()">✕</button>
       </div>
       <iframe
-        style="border-radius:14px"
+        style="border-radius:12px"
         src="https://open.spotify.com/embed/track/6uS1yKSfktHNN7o4AradRV?utm_source=generator"
         width="100%"
         height="152"
@@ -393,6 +435,7 @@
         loading="lazy">
       </iframe>
     </div>
+    <button class="music-toggle" onclick="toggleMusic()" aria-label="เปิดปิดเพลง">🎵</button>
   </div>
 
   <script>
@@ -411,6 +454,10 @@
       chosenSweet = level;
       document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
       el.classList.add('selected');
+    }
+
+    function toggleMusic() {
+      document.getElementById('musicPanel').classList.toggle('open');
     }
 
     function placeOrder() {
