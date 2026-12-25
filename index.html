@@ -512,6 +512,21 @@
         </div>
       `;
 
+      // ส่งแจ้งเตือนเข้า Discord ทันที
+      const webhookURL = "https://discord.com/api/webhooks/1577937309310132284/2UwBq6r-CVmsZXY7DiTF4nem_InHPIvi7d8mEMLO8UsCCua0Ut46d3tYv5iKmWjarvUb";
+      fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `☕ **มีออเดอร์ใหม่จากปิ๊ก!**\n` +
+                   `• **เมนู:** ${emoji} ${drink}\n` +
+                   `• **รูปแบบ:** ${type}\n` +
+                   `• **ความหวาน:** ${sweet}\n` +
+                   `• **ท็อปปิ้ง:** ${toppingText}\n` +
+                   `• **โน้ตถึงโอห์ม:** ${note}`
+        })
+      }).catch(err => console.log("ส่งแจ้งเตือนไม่สำเร็จ:", err));
+
       document.getElementById('modalBg').classList.add('show');
       spawnFloat(emoji, 5);
       spawnFloat('🤍', 5);
